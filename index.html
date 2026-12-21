@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midnight Delivery | CosmicXP Gaming</title>
+<meta name="description" content="A night-shift courier arcade game. Choose between taking rough shortcuts and delivering fragile cargo intact.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+<header><div class="identity"><span class="logo" aria-hidden="true">M</span><div><span>COSMICXP GAMING</span><strong>Midnight Delivery</strong></div></div><nav aria-label="Game settings"><button type="button" id="audio" aria-pressed="false">Sound off</button><button type="button" id="pause" disabled>Pause</button></nav></header>
+<section class="hud" aria-label="Dispatch dashboard">
+<div><span>SHIFT</span><strong id="level">01 / 30</strong></div>
+<div><span>DEADLINE</span><strong id="time">18.0s</strong></div>
+<div><span>ORDERS</span><strong id="orders">0 / 1</strong></div>
+<div><span>CONDITION</span><strong id="condition">—</strong></div>
+</section>
+<div id="dispatch" class="dispatch"><b id="badge">DISPATCH</b><span id="task">Pick a shift to start.</span></div>
+<section id="stage" class="stage" aria-label="City map and shift controls">
+<canvas id="city" width="950" height="650" aria-label="Top-down city map"></canvas>
+<div class="alert" id="alert" hidden></div>
+<div class="overlay" id="overlay">
+<section id="menu" class="panel">
+<p class="eyebrow">NIGHT SHIFT / 30-SHIFT CAMPAIGN</p>
+<h1>Midnight<br><span>Delivery</span></h1>
+<p class="lead">Fast is good. Intact is better.</p>
+<p class="muted">Pick up, cut through the city, and make the drop before closing. Slow down in rough alleys to protect fragile cargo.</p>
+<div class="chapterbar"><label for="chapter">Chapter</label><select id="chapter"></select><strong id="progress"></strong></div>
+<div id="shifts" class="shifts" aria-label="Select a shift"></div>
+<p id="brief" class="brief"></p>
+<button type="button" id="start" class="primary">Start shift</button>
+</section>
+<section id="paused" class="panel compact" hidden><p class="eyebrow">DISPATCH ON HOLD</p><h2>Shift paused</h2><div class="actions"><button type="button" class="primary" id="resume">Resume</button><button type="button" id="restart">Restart</button><button type="button" id="exit">Back to shifts</button></div></section>
+<section id="results" class="panel compact" hidden><p class="eyebrow" id="resultEyebrow"></p><h2 id="resultTitle"></h2><p id="resultText" class="muted"></p><ul id="receipt"></ul><div class="actions"><button type="button" id="next" class="primary">Next shift</button><button type="button" id="again">Retry shift</button><button type="button" id="back">Back to shifts</button></div></section>
+</div>
+</section>
+<div class="touch" id="touch" aria-label="Touch controls">
+<div class="dpad"><button type="button" data-dir="up" aria-label="Move up">▲</button><button type="button" data-dir="left" aria-label="Move left">◀</button><button type="button" data-dir="down" aria-label="Move down">▼</button><button type="button" data-dir="right" aria-label="Move right">▶</button></div>
+<button type="button" id="care" aria-pressed="false">Careful off</button>
+</div>
+<footer><div><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move <kbd>Shift</kbd> Hold careful <kbd>C</kbd> Toggle careful <kbd>P</kbd> Pause</div><div><i></i> Pickup <i></i> Drop-off <i></i> Rough alley <i></i> Packing bay</div></footer>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+</main><script src="core.js"></script><script src="game.js"></script></body></html>
